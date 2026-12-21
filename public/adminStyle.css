@@ -246,13 +246,15 @@ h3:empty {
   text-align: center;
 }
 
-/* keep the Back button reachable while scrolling a long quiz */
-#questionOverviewOverlay > button {
+/* keep the Back and Print buttons reachable while scrolling a long quiz */
+#questionOverviewBar {
   position: sticky;
   top: 8px;
   z-index: 1;
-  display: block;
-  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 #questionOverviewOverlay h1 {
@@ -269,8 +271,8 @@ h3:empty {
   padding: 10px 16px;
   font-size: 1.1em;
   font-weight: bold;
-  background-color: rgba(255, 255, 255, 0.6);
-  border: 2px solid rgba(0, 0, 0, 0.2);
+  background-color: #ffffff;
+  border: 2px solid #1d2433;
   border-radius: 12px;
   cursor: pointer;
   touch-action: manipulation;
@@ -287,10 +289,14 @@ h3:empty {
 }
 
 .pickers {
-  margin-top: 4px;
-  font-size: 0.9em;
-  font-style: italic;
-  opacity: 0.8;
+  margin-top: 6px;
+  padding: 6px 10px;
+  font-size: 0.95em;
+  font-weight: bold;
+  color: #1d2433;
+  background-color: #ffffff;
+  border: 1px solid #1d2433;
+  border-radius: 8px;
 }
 
 #questionsDiv {
@@ -332,5 +338,60 @@ h3:empty {
 
   #column2:empty::before {
     margin-top: 6vh;
+  }
+}
+
+/* ---------- Printing the question overview ---------- */
+
+@media print {
+  /* hide the quiz list and everything except the question overview */
+  body > h1,
+  body > h3,
+  body > button,
+  #quizOverviewOverlay,
+  #questionOverviewBar,
+  #showNamesLabel {
+    display: none !important;
+  }
+
+  html,
+  body {
+    background: none;
+    min-height: 0;
+    padding: 0;
+  }
+
+  /* let the overlay flow across as many pages as needed */
+  #questionOverviewOverlay {
+    position: static !important;
+    width: auto;
+    height: auto;
+    padding: 0;
+    overflow: visible !important;
+    background-image: none !important;
+  }
+
+  #questionsDiv {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* keep the green "correct answer" and quiz colours on paper */
+  #questionsDiv,
+  #questionsDiv h2,
+  #questionsDiv h3,
+  .pickers {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #questionsDiv h2 {
+    break-after: avoid;
+  }
+
+  #questionsDiv h2,
+  #questionsDiv h3 {
+    break-inside: avoid;
   }
 }

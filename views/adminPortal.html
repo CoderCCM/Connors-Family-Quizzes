@@ -19,7 +19,12 @@
     <br />
 
     <div id="questionOverviewOverlay" class="overlay">
-      <button onclick="goBack('overview')">Back to Quiz Overview</button>
+      <div id="questionOverviewBar">
+        <button onclick="goBack('overview')">Back to Quiz Overview</button>
+        <button onclick="window.print()" id="printQuestionOverview">
+          Print
+        </button>
+      </div>
       <h1 id="quizName2"></h1>
       <h3 id="quizDate2"></h3>
       <label id="showNamesLabel">
