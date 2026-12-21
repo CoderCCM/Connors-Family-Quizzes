@@ -238,44 +238,7 @@ async function openQuestionOverview() {
             await new Promise((r) => setTimeout(r, 1000));
             console.log("QTC EOL" + f.length);
             console.log(selections);
-            document.getElementById("quizName2").innerHTML = quizNameGlobal;
-            document.getElementById("quizDate2").innerHTML = quizDateGlobal;
-            var e = document.getElementById("questionsDiv");
-            e.innerHTML = "";
-            applyNamesToggle();
-            quizzes[quizNameGlobal].questions.forEach(function (
-              question,
-              indexer
-            ) {
-              var h2 = document.createElement("h2");
-              h2.innerHTML = Number(indexer + 1) + ". " + question.question;
-              e.append(h2);
-              question.choices.forEach(function (choice, index) {
-                console.log(choice);
-                var h3 = document.createElement("h3");
-                var numPeoplePicked = 0;
-                console.log(selections);
-                for (var z = 0; z < selections.length - 1; z++) {
-                  console.log("RUN2");
-                }
-
-                h3.innerHTML =
-                  findNumPeopleThatChoseOption(selections, indexer, index) +
-                  " \u2014 " +
-                  choice;
-
-                var who = document.createElement("div");
-                who.className = "pickers";
-                who.textContent =
-                  namesWhoChose(indexer, index).join(", ") || "No one";
-                h3.append(who);
-
-                if (index == question.correctAnswer) {
-                  h3.style.backgroundColor = "lightgreen";
-                }
-                e.append(h3);
-              });
-            });
+            renderQuestionOverview();
             if (parseRoute().view === "questions") {
               document.getElementById("questionOverviewOverlay").style.display =
                 "block";
@@ -289,26 +252,76 @@ async function openQuestionOverview() {
     }
   });
 }
-function findNumPeopleThatChoseOption(selectionsa, indexer, index) {
-  var numPeoplePicked = 0;
-  var keysArray = [];
-  console.log(String(selectionsa));
-  selections.forEach(function (item) {
-    var y = [];
-    y = item;
-    if (y[indexer] == index) {
-      numPeoplePicked++;
-    }
+function makeEl(tag, className) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  return node;
+}
+
+// One card per question; one row per option with a count badge, the option
+// text, a bar showing the share of people, and (optionally) who picked it.
+function renderQuestionOverview() {
+  var total = selections.length;
+  document.getElementById("quizName2").innerHTML = quizNameGlobal;
+  document.getElementById("quizDate2").innerHTML = quizDateGlobal;
+  document.getElementById("quizMeta").textContent =
+    total + (total === 1 ? " participant" : " participants");
+
+  var e = document.getElementById("questionsDiv");
+  e.innerHTML = "";
+  applyNamesToggle();
+
+  quizzes[quizNameGlobal].questions.forEach(function (question, qIndex) {
+    var card = makeEl("div", "qCard");
+
+    var title = makeEl("h2", "qTitle");
+    var num = makeEl("span", "qNum");
+    num.textContent = qIndex + 1;
+    var text = makeEl("span", "qText");
+    text.innerHTML = question.question;
+    title.append(num, text);
+
+    var list = makeEl("ul", "opts");
+    question.choices.forEach(function (choice, optIndex) {
+      var names = namesWhoChose(qIndex, optIndex);
+      var pct = total ? Math.round((names.length / total) * 1000) / 10 : 0;
+      var isCorrect = optIndex == question.correctAnswer;
+
+      var li = makeEl("li", "opt" + (isCorrect ? " correct" : ""));
+      var main = makeEl("div", "optMain");
+
+      var count = makeEl("div", "optCount");
+      var big = makeEl("strong");
+      big.textContent = names.length;
+      var small = makeEl("small");
+      small.textContent = pct + "%";
+      count.append(big, small);
+
+      var label = makeEl("div", "optText");
+      label.innerHTML = choice;
+      main.append(count, label);
+
+      if (isCorrect) {
+        var tag = makeEl("span", "optTag");
+        tag.textContent = "\u2713 Correct";
+        main.append(tag);
+      }
+
+      var bar = makeEl("div", "bar");
+      var fill = makeEl("span");
+      fill.style.width = pct + "%";
+      bar.append(fill);
+
+      var who = makeEl("div", "pickers");
+      who.textContent = "Picked by: " + (names.join(", ") || "no one");
+
+      li.append(main, bar, who);
+      list.append(li);
+    });
+
+    card.append(title, list);
+    e.append(card);
   });
-  return String(
-    numPeoplePicked +
-      " (" +
-      Math.round(
-        Number(Number(numPeoplePicked / selectionsa.length) * 100) * 10
-      ) /
-        10 +
-      "%)"
-  );
 }
 
 function namesWhoChose(questionIndex, optionIndex) {
