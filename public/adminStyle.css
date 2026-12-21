@@ -259,28 +259,7 @@ h3:empty {
   line-height: 1.1;
 }
 
-#showNamesLabel {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 8px 0;
-  padding: 10px 16px;
-  font-size: 1.1em;
-  font-weight: bold;
-  background-color: #ffffff;
-  border: 2px solid #1d2433;
-  border-radius: 12px;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-#showNamesToggle {
-  width: 22px;
-  height: 22px;
-}
-
-/* names are hidden unless the toggle is on */
-#questionsDiv:not(.showNames) /* ---------- Question cards ---------- */
+/* ---------- Question cards ---------- */
 
 .qCard {
   margin: 14px 0;
@@ -457,11 +436,11 @@ h3:empty {
   }
 }
 
-/* ---------- Printing the question overview (black & white friendly) ---------- */
+/* ---------- Printing the question overview (compact, black & white) ---------- */
 
 @media print {
   @page {
-    margin: 14mm;
+    margin: 10mm;
   }
 
   /* hide the quiz list and everything except the question overview */
@@ -469,8 +448,7 @@ h3:empty {
   body > h3,
   body > button,
   #quizOverviewOverlay,
-  #questionOverviewBar,
-  #showNamesLabel {
+  #questionOverviewBar {
     display: none !important;
   }
 
@@ -479,6 +457,7 @@ h3:empty {
   body {
     min-height: 0;
     padding: 0;
+    font-size: 9.5pt;
     color: #000;
     background: #fff !important;
   }
@@ -493,68 +472,117 @@ h3:empty {
     background: #fff !important;
   }
 
+  #questionOverviewOverlay h1 {
+    margin: 0;
+    font-size: 15pt;
+  }
+
+  #quizMeta {
+    margin: 0 0 6px;
+    font-size: 9.5pt;
+  }
+
+  /* two columns of cards to use the page width */
   #questionsDiv {
     max-width: none;
     margin: 0;
     padding: 0;
+    column-count: 2;
+    column-gap: 8mm;
     background: #fff !important;
   }
 
   /* cards: thin black outline, no fills */
   .qCard {
-    margin: 10px 0;
-    padding: 8px 10px;
+    margin: 0 0 6px;
+    padding: 4px 6px;
     border: 1px solid #000;
-    border-radius: 6px;
+    border-radius: 4px;
     break-inside: avoid;
   }
 
   .qTitle {
-    margin-bottom: 8px;
-    font-size: 1.15em;
+    gap: 5px;
+    margin: 0 0 4px;
+    font-size: 10pt;
+    line-height: 1.2;
   }
 
   .qNum {
+    min-width: 1.6em;
+    height: 1.6em;
+    padding: 0 3px;
+    line-height: 1.6em;
     color: #000;
     background: #fff;
-    border: 1.5px solid #000;
+    border: 1px solid #000;
   }
 
   /* options: wrong = thin grey line, correct = thick black line + tick */
   .opt {
-    margin: 5px 0;
-    padding: 6px 8px;
+    margin: 3px 0;
+    padding: 2px 5px;
     background: #fff;
     border: 1px solid #777;
+    border-radius: 4px;
     break-inside: avoid;
   }
 
   .opt.correct {
     background: #fff;
-    border: 3px solid #000;
+    border: 2px solid #000;
   }
 
   .opt.correct .optText {
     font-weight: bold;
   }
 
+  .optMain {
+    gap: 6px;
+  }
+
+  /* count and percentage on one line instead of a stacked badge */
   .optCount {
-    width: 3.8em;
+    width: auto;
+    padding: 0 5px;
+    white-space: nowrap;
     color: #000;
     background: #fff;
-    border: 1.5px solid #000;
+    border: 1px solid #000;
+    border-radius: 4px;
+  }
+
+  .optCount strong,
+  .optCount small {
+    display: inline;
+    font-size: 1em;
+  }
+
+  .optCount small {
+    margin-left: 3px;
+    font-size: 0.85em;
+  }
+
+  .optText {
+    font-size: 9.5pt;
+    line-height: 1.2;
   }
 
   .optTag {
+    padding: 0 4px;
+    font-size: 8pt;
     color: #000;
     background: #fff;
-    border: 1.5px solid #000;
+    border: 1px solid #000;
   }
 
-  /* the share bar: black fill in a black outline (kept on paper) */
+  /* the share bar: thin black fill in a black outline (kept on paper) */
   .bar {
+    height: 4px;
+    margin-top: 3px;
     background: #fff;
     border: 1px solid #000;
+    border-radius: 0;
   }
 
   .bar span {
@@ -564,7 +592,9 @@ h3:empty {
   }
 
   .pickers {
-    padding: 3px 0 0;
+    margin-top: 2px;
+    padding: 0;
+    font-size: 8.5pt;
     font-weight: normal;
     color: #000;
     background: none;

@@ -269,7 +269,6 @@ function renderQuestionOverview() {
 
   var e = document.getElementById("questionsDiv");
   e.innerHTML = "";
-  applyNamesToggle();
 
   quizzes[quizNameGlobal].questions.forEach(function (question, qIndex) {
     var card = makeEl("div", "qCard");
@@ -332,15 +331,6 @@ function namesWhoChose(questionIndex, optionIndex) {
     }
   });
   return names.sort();
-}
-
-function applyNamesToggle() {
-  document
-    .getElementById("questionsDiv")
-    .classList.toggle(
-      "showNames",
-      document.getElementById("showNamesToggle").checked
-    );
 }
 
 function openLiveScoreboard() {
