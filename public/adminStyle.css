@@ -261,6 +261,38 @@ h3:empty {
   line-height: 1.1;
 }
 
+#showNamesLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+  padding: 10px 16px;
+  font-size: 1.1em;
+  font-weight: bold;
+  background-color: rgba(255, 255, 255, 0.6);
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#showNamesToggle {
+  width: 22px;
+  height: 22px;
+}
+
+/* names are hidden unless the toggle is on */
+#questionsDiv:not(.showNames) .pickers {
+  display: none;
+}
+
+.pickers {
+  margin-top: 4px;
+  font-size: 0.9em;
+  font-style: italic;
+  opacity: 0.8;
+}
+
 #questionsDiv {
   box-sizing: border-box;
   max-width: 800px;

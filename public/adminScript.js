@@ -201,11 +201,13 @@ async function paintColumnOne(quizName) {
   });
 }
 var selections = [];
+var selectionNames = []; // same order as selections: who made each set of choices
 async function openQuestionOverview() {
   document.getElementById("questionOverviewOpener").style.display = "none";
   document.getElementById("questionOverviewOverlay").style.backgroundImage =
     "url(" + bcImage + ")";
   selections = [];
+  selectionNames = [];
 
   var response = await fetch("/requestParticipantListByQuizName", {
     method: "POST",
@@ -230,6 +232,7 @@ async function openQuestionOverview() {
           console.log("QTC: ", datae);
           var g = datae.choices;
           selections.push(g);
+          selectionNames.push(quizTaker);
 
           if (index == f.length - 1) {
             await new Promise((r) => setTimeout(r, 1000));
@@ -239,6 +242,7 @@ async function openQuestionOverview() {
             document.getElementById("quizDate2").innerHTML = quizDateGlobal;
             var e = document.getElementById("questionsDiv");
             e.innerHTML = "";
+            applyNamesToggle();
             quizzes[quizNameGlobal].questions.forEach(function (
               question,
               indexer
@@ -259,6 +263,13 @@ async function openQuestionOverview() {
                   findNumPeopleThatChoseOption(selections, indexer, index) +
                   " \u2014 " +
                   choice;
+
+                var who = document.createElement("div");
+                who.className = "pickers";
+                who.textContent =
+                  namesWhoChose(indexer, index).join(", ") || "No one";
+                h3.append(who);
+
                 if (index == question.correctAnswer) {
                   h3.style.backgroundColor = "lightgreen";
                 }
@@ -298,6 +309,25 @@ function findNumPeopleThatChoseOption(selectionsa, indexer, index) {
         10 +
       "%)"
   );
+}
+
+function namesWhoChose(questionIndex, optionIndex) {
+  var names = [];
+  selections.forEach(function (picks, i) {
+    if (picks[questionIndex] == optionIndex) {
+      names.push(selectionNames[i]);
+    }
+  });
+  return names.sort();
+}
+
+function applyNamesToggle() {
+  document
+    .getElementById("questionsDiv")
+    .classList.toggle(
+      "showNames",
+      document.getElementById("showNamesToggle").checked
+    );
 }
 
 function openLiveScoreboard() {
